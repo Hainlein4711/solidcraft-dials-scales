@@ -1,0 +1,379 @@
+{
+  "id": "dials-scales",
+  "name": "Dials & Scales",
+  "version": "0.1.0",
+  "min_host_version": "0.70.0",
+  "description": "Parametric front-panel graduation pattern and text generator: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
+  "capabilities": [
+    "commands@0.2",
+    "forms@0.1",
+    "storage@0.1"
+  ],
+  "runtime": {
+    "module": "dials-scales.wasm",
+    "data_format": 1,
+    "commands": [
+      "solid.box",
+      "solid.cylinder",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.text",
+      "sketch.finish",
+      "solid.extrude",
+      "inspect.measure",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Dials & Scales",
+        "icon": "icons/dial-scale.svg",
+        "entries": [
+          "dial-scale",
+          "control-knob",
+          "linear-scale",
+          "meter-bezel",
+          "edit-last"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "dial-scale",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Rotary Dial Scale",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/dial-scale.svg",
+          "properties": {
+            "outer_diameter_mm": {
+              "type": "number",
+              "title": "Outer diameter",
+              "unit": "mm",
+              "default": 64.0,
+              "minimum": 24.0,
+              "maximum": 180.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "bore_diameter_mm": {
+              "type": "number",
+              "title": "Center bore diameter",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 0.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 1.5,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "sweep_deg": {
+              "type": "number",
+              "title": "Sweep angle",
+              "unit": "deg",
+              "default": 270.0,
+              "minimum": 90.0,
+              "maximum": 360.0,
+              "x-solidcraft-section": "Graduation"
+            },
+            "major_ticks": {
+              "type": "integer",
+              "title": "Major tick marks",
+              "default": 11,
+              "minimum": 3,
+              "maximum": 24,
+              "x-solidcraft-section": "Graduation"
+            },
+            "minor_per_major": {
+              "type": "integer",
+              "title": "Minor subdivisions",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 4,
+              "x-solidcraft-section": "Graduation"
+            },
+            "tick_height_mm": {
+              "type": "number",
+              "title": "Tick relief height",
+              "unit": "mm",
+              "default": 0.8,
+              "minimum": 0.4,
+              "maximum": 2.5,
+              "x-solidcraft-section": "Graduation"
+            },
+            "tick_style": {
+              "type": "string",
+              "title": "Tick relief style",
+              "default": "raised",
+              "oneOf": [
+                { "const": "raised", "title": "Raised" },
+                { "const": "recessed", "title": "Recessed" }
+              ],
+              "x-solidcraft-section": "Graduation"
+            },
+            "label": {
+              "type": "string",
+              "title": "Scale label",
+              "default": "GAIN",
+              "maxLength": 16,
+              "x-solidcraft-section": "Label"
+            }
+          }
+        }
+      },
+      {
+        "name": "control-knob",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Rotary Control Knob",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/control-knob.svg",
+          "properties": {
+            "diameter_mm": {
+              "type": "number",
+              "title": "Body diameter",
+              "unit": "mm",
+              "default": 28.0,
+              "minimum": 12.0,
+              "maximum": 80.0,
+              "x-solidcraft-section": "Body"
+            },
+            "height_mm": {
+              "type": "number",
+              "title": "Knob height",
+              "unit": "mm",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 45.0,
+              "x-solidcraft-section": "Body"
+            },
+            "skirt_diameter_mm": {
+              "type": "number",
+              "title": "Base skirt diameter",
+              "unit": "mm",
+              "default": 34.0,
+              "minimum": 0.0,
+              "maximum": 90.0,
+              "x-solidcraft-section": "Body"
+            },
+            "skirt_height_mm": {
+              "type": "number",
+              "title": "Skirt height",
+              "unit": "mm",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Body"
+            },
+            "shaft_diameter_mm": {
+              "type": "number",
+              "title": "Shaft bore diameter",
+              "unit": "mm",
+              "default": 6.2,
+              "minimum": 3.0,
+              "maximum": 16.0,
+              "x-solidcraft-section": "Shaft & Grip"
+            },
+            "shaft_depth_mm": {
+              "type": "number",
+              "title": "Shaft bore depth",
+              "unit": "mm",
+              "default": 14.0,
+              "minimum": 5.0,
+              "maximum": 35.0,
+              "x-solidcraft-section": "Shaft & Grip"
+            },
+            "flute_count": {
+              "type": "integer",
+              "title": "Grip flutes",
+              "default": 16,
+              "minimum": 0,
+              "maximum": 32,
+              "x-solidcraft-section": "Shaft & Grip"
+            },
+            "pointer_style": {
+              "type": "string",
+              "title": "Pointer indicator",
+              "default": "rib",
+              "oneOf": [
+                { "const": "rib", "title": "Raised rib" },
+                { "const": "notch", "title": "Recessed notch" },
+                { "const": "none", "title": "None" }
+              ],
+              "x-solidcraft-section": "Shaft & Grip"
+            }
+          }
+        }
+      },
+      {
+        "name": "linear-scale",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Linear Ruler Scale",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/linear-scale.svg",
+          "properties": {
+            "length_mm": {
+              "type": "number",
+              "title": "Scale length",
+              "unit": "mm",
+              "default": 120.0,
+              "minimum": 40.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "width_mm": {
+              "type": "number",
+              "title": "Scale width",
+              "unit": "mm",
+              "default": 26.0,
+              "minimum": 14.0,
+              "maximum": 60.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 1.5,
+              "maximum": 8.0,
+              "x-solidcraft-section": "Plate"
+            },
+            "major_divisions": {
+              "type": "integer",
+              "title": "Major divisions",
+              "default": 10,
+              "minimum": 2,
+              "maximum": 20,
+              "x-solidcraft-section": "Graduation"
+            },
+            "subdivisions": {
+              "type": "integer",
+              "title": "Subdivisions per major",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4,
+              "x-solidcraft-section": "Graduation"
+            },
+            "tick_height_mm": {
+              "type": "number",
+              "title": "Tick relief height",
+              "unit": "mm",
+              "default": 0.8,
+              "minimum": 0.4,
+              "maximum": 2.0,
+              "x-solidcraft-section": "Graduation"
+            },
+            "label": {
+              "type": "string",
+              "title": "Unit label",
+              "default": "MM",
+              "maxLength": 12,
+              "x-solidcraft-section": "Label"
+            },
+            "mounting_holes_mm": {
+              "type": "number",
+              "title": "End hole diameter",
+              "unit": "mm",
+              "default": 3.2,
+              "minimum": 0.0,
+              "maximum": 8.0,
+              "x-solidcraft-section": "Plate"
+            }
+          }
+        }
+      },
+      {
+        "name": "meter-bezel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Panel Meter Bezel",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/meter-bezel.svg",
+          "properties": {
+            "window_width_mm": {
+              "type": "number",
+              "title": "Window width",
+              "unit": "mm",
+              "default": 68.0,
+              "minimum": 24.0,
+              "maximum": 160.0,
+              "x-solidcraft-section": "Window"
+            },
+            "window_height_mm": {
+              "type": "number",
+              "title": "Window height",
+              "unit": "mm",
+              "default": 42.0,
+              "minimum": 16.0,
+              "maximum": 120.0,
+              "x-solidcraft-section": "Window"
+            },
+            "frame_width_mm": {
+              "type": "number",
+              "title": "Frame border width",
+              "unit": "mm",
+              "default": 12.0,
+              "minimum": 6.0,
+              "maximum": 25.0,
+              "x-solidcraft-section": "Frame"
+            },
+            "depth_mm": {
+              "type": "number",
+              "title": "Bezel depth",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 3.0,
+              "maximum": 20.0,
+              "x-solidcraft-section": "Frame"
+            },
+            "corner_radius_mm": {
+              "type": "number",
+              "title": "Outer corner radius",
+              "unit": "mm",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 16.0,
+              "x-solidcraft-section": "Frame"
+            },
+            "hole_diameter_mm": {
+              "type": "number",
+              "title": "Corner hole diameter",
+              "unit": "mm",
+              "default": 3.2,
+              "minimum": 0.0,
+              "maximum": 8.0,
+              "x-solidcraft-section": "Frame"
+            }
+          }
+        }
+      },
+      {
+        "name": "edit-last",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Dial",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
+      }
+    ]
+  }
+}

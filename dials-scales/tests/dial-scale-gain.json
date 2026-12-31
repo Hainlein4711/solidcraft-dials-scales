@@ -1,0 +1,21 @@
+{
+  "entry": "dial-scale",
+  "description": "Build a 64 mm rotary dial scale with 270-degree sweep, 11 major ticks, and GAIN label.",
+  "params": {
+    "outer_diameter_mm": 64,
+    "bore_diameter_mm": 10,
+    "thickness_mm": 3.0,
+    "sweep_deg": 270,
+    "major_ticks": 11,
+    "minor_per_major": 1,
+    "tick_style": "raised",
+    "label": "GAIN"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [{ "closed": true }]
+    },
+    "tolerance": 0.5
+  }
+}

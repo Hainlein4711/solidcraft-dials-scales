@@ -1,0 +1,21 @@
+{
+  "entry": "control-knob",
+  "description": "Build a 28 mm fluted rotary control knob with 34 mm skirt and pointer rib.",
+  "params": {
+    "diameter_mm": 28,
+    "height_mm": 20,
+    "skirt_diameter_mm": 34,
+    "skirt_height_mm": 4,
+    "shaft_diameter_mm": 6.2,
+    "shaft_depth_mm": 14,
+    "flute_count": 16,
+    "pointer_style": "rib"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [{ "closed": true }]
+    },
+    "tolerance": 0.5
+  }
+}

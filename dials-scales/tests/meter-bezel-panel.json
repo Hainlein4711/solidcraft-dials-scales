@@ -1,0 +1,19 @@
+{
+  "entry": "meter-bezel",
+  "description": "Build a 68x42 mm panel meter bezel with corner mounting holes.",
+  "params": {
+    "window_width_mm": 68,
+    "window_height_mm": 42,
+    "frame_width_mm": 12,
+    "depth_mm": 8,
+    "corner_radius_mm": 5,
+    "hole_diameter_mm": 3.2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [{ "closed": true }]
+    },
+    "tolerance": 0.5
+  }
+}

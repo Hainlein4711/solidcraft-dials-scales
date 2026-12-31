@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "dials-scales",
+  "name": "Dials & Scales",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.70.0",
+  "summary": "Parametric front-panel graduation pattern and text generator: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
+  "description": "README.md",
+  "category": "shapes-patterns",
+  "tags": [
+    "pattern",
+    "text",
+    "dial",
+    "scale",
+    "knob",
+    "bezel",
+    "front-panel",
+    "graduation"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "dials-scales-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/dial-scale.png",
+      "role": "image"
+    },
+    {
+      "path": "images/control-knob.png",
+      "role": "image"
+    },
+    {
+      "path": "images/linear-scale.png",
+      "role": "image"
+    },
+    {
+      "path": "images/meter-bezel.png",
+      "role": "image"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Dials & Scales
+
+Parametric front-panel graduation pattern and text generator for SolidCraft: rotary dial scales, fluted control knobs, linear ruler scales, and panel meter bezels.
+
+![Dials & Scales overview](images/workshop-card.png)
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| **Rotary Dial Scale** | Circular graduation dial with configurable sweep angle, major/minor ticks, center bore, and raised label |
+| **Rotary Control Knob** | Fluted control knob with optional base skirt, pointer rib/notch, and shaft bore |
+| **Linear Ruler Scale** | Parametric linear graduation bar with major/minor ticks, end mounting holes, and unit label |
+| **Panel Meter Bezel** | Rounded-corner front-panel meter bezel with viewing window, rear recess, and corner mounting holes |
+| **Edit Last Dial** | Reopens the last Dials & Scales dialog pre-filled with your previous parameters |
+
+## Requirements
+
+- SolidCraft 0.70.0 or newer
+
+## License
+
+Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
