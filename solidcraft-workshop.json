@@ -8,7 +8,7 @@
   "min_app_version": "0.70.0",
   "summary": "Parametric front-panel graduation pattern and text generator: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
   "description": "README.md",
-  "category": "shapes-patterns",
+  "category": "generators",
   "tags": [
     "pattern",
     "text",
