@@ -3,7 +3,7 @@
   "id": "dials-scales",
   "name": "Dials & Scales",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.75.0",
   "summary": "Parametric front-panel graduation pattern and text generator: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
@@ -22,7 +22,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "dials-scales-0.2.0.zip",
+      "asset": "dials-scales-0.2.1.zip",
       "role": "package"
     },
     {

@@ -1,7 +1,7 @@
 {
   "id": "dials-scales",
   "name": "Dials & Scales",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.75.0",
   "description": "Parametric front-panel graduation pattern and text generator with live angular/linear pitch feedback: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
   "capabilities": [
@@ -11,6 +11,9 @@
     "user-storage@0.1",
     "dialog@0.1"
   ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-dials-scales"
+  },
   "runtime": {
     "module": "dials-scales.wasm",
     "data_format": 1,
@@ -59,7 +62,8 @@
               "default": 64.0,
               "minimum": 24.0,
               "maximum": 180.0,
-              "x-solidcraft-section": "Plate"
+              "x-solidcraft-section": "Plate",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-dials-scales#readme"
             },
             "bore_diameter_mm": {
               "type": "number",
@@ -118,8 +122,14 @@
               "title": "Tick relief style",
               "default": "raised",
               "oneOf": [
-                { "const": "raised", "title": "Raised" },
-                { "const": "recessed", "title": "Recessed" }
+                {
+                  "const": "raised",
+                  "title": "Raised"
+                },
+                {
+                  "const": "recessed",
+                  "title": "Recessed"
+                }
               ],
               "x-solidcraft-section": "Graduation"
             },
@@ -130,7 +140,8 @@
               "maxLength": 16,
               "x-solidcraft-section": "Label"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Rotary Dial Scale"
         }
       },
       {
@@ -150,7 +161,8 @@
               "default": 28.0,
               "minimum": 12.0,
               "maximum": 80.0,
-              "x-solidcraft-section": "Body"
+              "x-solidcraft-section": "Body",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-dials-scales#readme"
             },
             "height_mm": {
               "type": "number",
@@ -210,13 +222,23 @@
               "title": "Pointer indicator",
               "default": "rib",
               "oneOf": [
-                { "const": "rib", "title": "Raised rib" },
-                { "const": "notch", "title": "Recessed notch" },
-                { "const": "none", "title": "None" }
+                {
+                  "const": "rib",
+                  "title": "Raised rib"
+                },
+                {
+                  "const": "notch",
+                  "title": "Recessed notch"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
               ],
               "x-solidcraft-section": "Shaft & Grip"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Rotary Control Knob"
         }
       },
       {
@@ -237,7 +259,8 @@
               "default": 120.0,
               "minimum": 40.0,
               "maximum": 300.0,
-              "x-solidcraft-section": "Plate"
+              "x-solidcraft-section": "Plate",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-dials-scales#readme"
             },
             "width_mm": {
               "type": "number",
@@ -298,7 +321,8 @@
               "maximum": 8.0,
               "x-solidcraft-section": "Plate"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Linear Ruler Scale"
         }
       },
       {
@@ -318,7 +342,8 @@
               "default": 68.0,
               "minimum": 24.0,
               "maximum": 160.0,
-              "x-solidcraft-section": "Window"
+              "x-solidcraft-section": "Window",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-dials-scales#readme"
             },
             "window_height_mm": {
               "type": "number",
@@ -365,7 +390,8 @@
               "maximum": 8.0,
               "x-solidcraft-section": "Frame"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Panel Meter Bezel"
         }
       },
       {
@@ -375,7 +401,8 @@
           "type": "object",
           "title": "Edit Last Dial",
           "x-solidcraft-icon": "icons/edit-last.svg",
-          "properties": {}
+          "properties": {},
+          "x-solidcraft-submit-label": "Edit Last Dial"
         }
       }
     ]

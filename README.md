@@ -18,6 +18,13 @@ Parametric front-panel graduation pattern and text generator for SolidCraft: rot
 
 - SolidCraft 0.75.0 or newer
 
+
+## Works well with
+
+- [Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)
+- [OLED Mockup](https://workshop.solidcraft.io/plugin/hainlein/oled-mockup)
+- [FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)
+
 ## License
 
 Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
