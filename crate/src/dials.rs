@@ -310,3 +310,57 @@ pub fn linear_reply(r: &LinearScaleRequest, name: &str) -> Value {
         "major_divisions": r.major_divisions,
     })
 }
+
+pub fn dialog_patches(entry: &str, values: &Value, saved_tick_h: Option<f64>) -> Value {
+    let mut patched = values.clone();
+    if patched.get("tick_height_mm").is_none()
+        && let Some(h) = saved_tick_h
+        && let Some(obj) = patched.as_object_mut()
+    {
+        obj.insert("tick_height_mm".into(), json!(h));
+    }
+
+    let mut out = match entry {
+        "dial-scale" => {
+            let Ok(r) = dial_request(&patched) else {
+                return json!({});
+            };
+            let intervals = (r.major_ticks - 1) * (r.minor_per_major + 1);
+            let step_deg = r.sweep_deg / intervals.max(1) as f64;
+            let scale_r = r.outer_diameter_mm * 0.42;
+            let arc_pitch = scale_r * step_deg.to_radians();
+            json!({
+                "sweep_deg": {
+                    "hint": format!(
+                        "Step: {:.2}° | Arc pitch: {:.2} mm ({} total ticks)",
+                        step_deg, arc_pitch, intervals + 1
+                    )
+                }
+            })
+        }
+        "linear-scale" => {
+            let Ok(r) = linear_request(&patched) else {
+                return json!({});
+            };
+            let intervals = r.major_divisions * r.subdivisions;
+            let pitch = (r.length_mm - 12.0).max(10.0) / intervals.max(1) as f64;
+            json!({
+                "major_divisions": {
+                    "hint": format!(
+                        "Tick pitch: {:.2} mm ({} ticks)",
+                        pitch, intervals + 1
+                    )
+                }
+            })
+        }
+        _ => json!({}),
+    };
+
+    if let Some(h) = saved_tick_h
+        && (0.4..=2.5).contains(&h)
+        && let Some(obj) = out.as_object_mut()
+    {
+        obj.insert("tick_height_mm".into(), json!({ "default": h }));
+    }
+    out
+}

@@ -1,13 +1,15 @@
 {
   "id": "dials-scales",
   "name": "Dials & Scales",
-  "version": "0.1.0",
-  "min_host_version": "0.70.0",
-  "description": "Parametric front-panel graduation pattern and text generator: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
+  "version": "0.2.0",
+  "min_host_version": "0.75.0",
+  "description": "Parametric front-panel graduation pattern and text generator with live angular/linear pitch feedback: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
   "capabilities": [
     "commands@0.2",
     "forms@0.1",
-    "storage@0.1"
+    "storage@0.1",
+    "user-storage@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "dials-scales.wasm",
@@ -42,6 +44,7 @@
       {
         "name": "dial-scale",
         "effect": "edit",
+        "dialog_hook": true,
         "input_schema": {
           "type": "object",
           "title": "Rotary Dial Scale",
@@ -219,6 +222,7 @@
       {
         "name": "linear-scale",
         "effect": "edit",
+        "dialog_hook": true,
         "input_schema": {
           "type": "object",
           "title": "Linear Ruler Scale",

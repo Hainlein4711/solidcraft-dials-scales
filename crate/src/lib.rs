@@ -7,10 +7,11 @@ mod knob_bezel;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
     use craft::plugin::types::{FieldFailure, PluginError};
-    use craft::plugin::{commands, forms, storage};
+    use craft::plugin::{commands, forms, storage, user_storage};
+    use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
@@ -42,9 +43,25 @@ mod component {
                         false,
                         false,
                     );
+                    if let Some(th) = params.get("tick_height_mm").and_then(Value::as_f64) {
+                        let _ = user_storage::set("tick_height_mm", &json!(th).to_string());
+                    }
                 }
             }
             result
+        }
+    }
+
+    impl dialog_provider::Guest for Plugin {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
+            let parsed: Value =
+                serde_json::from_str(&values).map_err(|e| invalid("values", e.to_string()))?;
+            let saved_th = user_storage::get("tick_height_mm")
+                .ok()
+                .flatten()
+                .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+                .and_then(|v| v.as_f64());
+            Ok(dials::dialog_patches(&entry, &parsed, saved_th).to_string())
         }
     }
 
@@ -232,5 +249,13 @@ mod tests {
         let steps = knob_bezel::bezel_steps(&req, 0.0);
         // 3 sketch + 1 extrude + 1 window cut + 1 rear recess + 4 holes = 10
         assert_eq!(steps.len(), 10);
+    }
+
+    #[test]
+    fn dialog_hook_reports_angular_step_and_arc_pitch() {
+        let patch = dials::dialog_patches("dial-scale", &json!({}), Some(1.0));
+        let hint = patch["sweep_deg"]["hint"].as_str().unwrap();
+        assert!(hint.contains("Arc pitch:"));
+        assert_eq!(patch["tick_height_mm"]["default"], 1.0);
     }
 }
