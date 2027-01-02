@@ -16,6 +16,7 @@ pub struct DialScaleRequest {
     pub tick_height_mm: f64,
     pub tick_style: String,
     pub label: String,
+    pub font: String,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -27,7 +28,16 @@ pub struct LinearScaleRequest {
     pub subdivisions: u32,
     pub tick_height_mm: f64,
     pub label: String,
+    pub font: String,
     pub mounting_holes_mm: f64,
+}
+
+/// `text` in the picked font; without one SolidCraft uses its own.
+fn lettering(font: &str, mut text: Value) -> Value {
+    if !font.trim().is_empty() {
+        text["font"] = json!(font.trim());
+    }
+    text
 }
 
 pub fn dial_request(params: &Value) -> Result<DialScaleRequest, PlanError> {
@@ -40,6 +50,7 @@ pub fn dial_request(params: &Value) -> Result<DialScaleRequest, PlanError> {
     let tick_height_mm = number(params, "tick_height_mm", 0.8, (0.4, 2.5))?;
     let tick_style = choice(params, "tick_style", "raised", &["raised", "recessed"])?;
     let label = string_opt(params, "label", "GAIN", 16)?;
+    let font = string_opt(params, "font", "", 128)?;
 
     if bore_diameter_mm >= outer_diameter_mm - 12.0 {
         return Err(field(
@@ -64,6 +75,7 @@ pub fn dial_request(params: &Value) -> Result<DialScaleRequest, PlanError> {
         tick_height_mm,
         tick_style,
         label,
+        font,
     })
 }
 
@@ -167,13 +179,13 @@ pub fn dial_steps(r: &DialScaleRequest, x0: f64) -> Vec<Step> {
             xy_sketch_step([cx, cy, r.thickness_mm]),
             Step {
                 command: "sketch.text",
-                params: json!({
+                params: lettering(&r.font, json!({
                     "text": r.label.trim(),
                     "at": [0.0, round(label_y)],
                     "align": "center",
                     "vertical_align": "middle",
                     "height": round(font_h),
-                }),
+                })),
                 part: NO_BODY,
                 creates: false,
             },
@@ -202,6 +214,7 @@ pub fn linear_request(params: &Value) -> Result<LinearScaleRequest, PlanError> {
     let subdivisions = integer(params, "subdivisions", 2, (1, 4))?;
     let tick_height_mm = number(params, "tick_height_mm", 0.8, (0.4, 2.0))?;
     let label = string_opt(params, "label", "MM", 12)?;
+    let font = string_opt(params, "font", "", 128)?;
     let mounting_holes_mm = number(params, "mounting_holes_mm", 3.2, (0.0, 8.0))?;
 
     Ok(LinearScaleRequest {
@@ -212,8 +225,16 @@ pub fn linear_request(params: &Value) -> Result<LinearScaleRequest, PlanError> {
         subdivisions,
         tick_height_mm,
         label,
+        font,
         mounting_holes_mm,
     })
+}
+
+/// Plate left free at each end of the graduation, for the mounting holes.
+const LINEAR_MARGIN: f64 = 12.0;
+
+fn linear_span(r: &LinearScaleRequest) -> f64 {
+    (r.length_mm - 2.0 * LINEAR_MARGIN).max(16.0)
 }
 
 pub fn linear_steps(r: &LinearScaleRequest, x0: f64) -> Vec<Step> {
@@ -226,8 +247,8 @@ pub fn linear_steps(r: &LinearScaleRequest, x0: f64) -> Vec<Step> {
         "new",
     )];
 
-    let margin_x = 12.0_f64;
-    let span = (r.length_mm - 2.0 * margin_x).max(16.0);
+    let margin_x = LINEAR_MARGIN;
+    let span = linear_span(r);
     let total_ticks = r.major_divisions * r.subdivisions;
     let y_top = r.width_mm - 1.5;
     let major_len = (r.width_mm * 0.34).clamp(4.0, 10.0);
@@ -267,13 +288,13 @@ pub fn linear_steps(r: &LinearScaleRequest, x0: f64) -> Vec<Step> {
             xy_sketch_step([x0, 0.0, r.thickness_mm]),
             Step {
                 command: "sketch.text",
-                params: json!({
+                params: lettering(&r.font, json!({
                     "text": r.label.trim(),
                     "at": [round(r.length_mm / 2.0), round(r.width_mm * 0.28)],
                     "align": "center",
                     "vertical_align": "middle",
                     "height": round((r.width_mm * 0.22).clamp(3.5, 8.0)),
-                }),
+                })),
                 part: NO_BODY,
                 creates: false,
             },
@@ -343,7 +364,7 @@ pub fn dialog_patches(entry: &str, values: &Value, saved_tick_h: Option<f64>) ->
                 return json!({});
             };
             let intervals = r.major_divisions * r.subdivisions;
-            let pitch = (r.length_mm - 12.0).max(10.0) / intervals.max(1) as f64;
+            let pitch = linear_span(&r) / intervals.max(1) as f64;
             json!({
                 "major_divisions": {
                     "hint": format!(

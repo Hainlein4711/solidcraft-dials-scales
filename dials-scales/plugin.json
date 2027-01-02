@@ -1,7 +1,7 @@
 {
   "id": "dials-scales",
   "name": "Dials & Scales",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "min_host_version": "0.75.0",
   "description": "Parametric front-panel graduation pattern and text generator with live angular/linear pitch feedback: rotary dial scales, fluted control knobs, linear ruler scales, and meter bezels.",
   "capabilities": [
@@ -138,6 +138,14 @@
               "title": "Scale label",
               "default": "GAIN",
               "maxLength": 16,
+              "x-solidcraft-section": "Label"
+            },
+            "font": {
+              "type": "string",
+              "title": "Font",
+              "description": "Font of the label. Leave empty for the standard font.",
+              "default": "",
+              "x-solidcraft-font": true,
               "x-solidcraft-section": "Label"
             }
           },
@@ -310,6 +318,14 @@
               "title": "Unit label",
               "default": "MM",
               "maxLength": 12,
+              "x-solidcraft-section": "Label"
+            },
+            "font": {
+              "type": "string",
+              "title": "Font",
+              "description": "Font of the label. Leave empty for the standard font.",
+              "default": "",
+              "x-solidcraft-font": true,
               "x-solidcraft-section": "Label"
             },
             "mounting_holes_mm": {

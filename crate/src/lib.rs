@@ -251,6 +251,28 @@ mod tests {
         assert_eq!(steps.len(), 10);
     }
 
+    fn text_step(steps: &[crate::common::Step]) -> &serde_json::Value {
+        &steps.iter().find(|s| s.command == "sketch.text").unwrap().params
+    }
+
+    #[test]
+    fn labels_use_the_picked_font_and_name_none_by_default() {
+        let dial = |p| text_step(&dials::dial_steps(&dials::dial_request(&p).unwrap(), 0.0)).clone();
+        let ruler = |p| text_step(&dials::linear_steps(&dials::linear_request(&p).unwrap(), 0.0)).clone();
+        for make in [&dial as &dyn Fn(serde_json::Value) -> serde_json::Value, &ruler] {
+            assert!(make(json!({})).get("font").is_none());
+            assert!(make(json!({"font": " "})).get("font").is_none());
+            assert_eq!(make(json!({"font": "Arial"}))["font"], "Arial");
+        }
+    }
+
+    #[test]
+    fn ruler_hint_gives_the_pitch_that_is_built() {
+        // 120 mm less 12 mm at each end, over 20 intervals
+        let patch = dials::dialog_patches("linear-scale", &json!({}), None);
+        assert!(patch["major_divisions"]["hint"].as_str().unwrap().contains("4.80 mm"));
+    }
+
     #[test]
     fn dialog_hook_reports_angular_step_and_arc_pitch() {
         let patch = dials::dialog_patches("dial-scale", &json!({}), Some(1.0));

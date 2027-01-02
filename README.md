@@ -8,11 +8,15 @@ Parametric front-panel graduation pattern and text generator for SolidCraft: rot
 
 | Command | Purpose |
 | --- | --- |
-| **Rotary Dial Scale** | Circular graduation dial with configurable sweep angle, major/minor ticks, center bore, and raised label |
+| **Rotary Dial Scale** | Circular graduation dial with configurable sweep angle, major/minor ticks, center bore, and raised label in a font of your choice |
 | **Rotary Control Knob** | Fluted control knob with optional base skirt, pointer rib/notch, and shaft bore |
-| **Linear Ruler Scale** | Parametric linear graduation bar with major/minor ticks, end mounting holes, and unit label |
+| **Linear Ruler Scale** | Parametric linear graduation bar with major/minor ticks, end mounting holes, and unit label in a font of your choice |
 | **Panel Meter Bezel** | Rounded-corner front-panel meter bezel with viewing window, rear recess, and corner mounting holes |
 | **Edit Last Dial** | Reopens the last Dials & Scales dialog pre-filled with your previous parameters |
+
+## Label font
+
+**Rotary Dial Scale** and **Linear Ruler Scale** offer the fonts installed on your computer for the label. Leave **Font** empty for SolidCraft's standard font.
 
 ## Requirements
 

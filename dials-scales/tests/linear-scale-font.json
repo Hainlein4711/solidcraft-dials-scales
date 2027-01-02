@@ -1,0 +1,25 @@
+{
+  "entry": "linear-scale",
+  "description": "Build a 120 mm linear ruler scale with 10 major divisions and MM label in a named font.",
+  "params": {
+    "length_mm": 120,
+    "width_mm": 26,
+    "thickness_mm": 3,
+    "major_divisions": 10,
+    "subdivisions": 2,
+    "label": "MM",
+    "mounting_holes_mm": 3.2,
+    "font": "Liberation Sans"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true
+        }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}
