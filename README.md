@@ -13,6 +13,7 @@ Parametric front-panel graduation pattern and text generator for SolidCraft: rot
 | **Linear Ruler Scale** | Parametric linear graduation bar with major/minor ticks, end mounting holes, and unit label in a font of your choice |
 | **Panel Meter Bezel** | Rounded-corner front-panel meter bezel with viewing window, rear recess, and corner mounting holes |
 | **Edit Last Dial** | Reopens the last Dials & Scales dialog pre-filled with your previous parameters |
+| **Replace Last Dial** | Takes back the last part and reopens its dialog, so the changed part takes its place |
 
 ## Label font
 
@@ -20,8 +21,15 @@ Parametric front-panel graduation pattern and text generator for SolidCraft: rot
 
 ## Requirements
 
-- SolidCraft 0.75.0 or newer
+- SolidCraft 0.80.0 or newer
 
+
+## Replace the last part
+
+**Edit Last Dial** makes another part and leaves the first one in the design. **Replace Last Dial** takes the first one back and then opens the dialog with its values.
+
+- It works only directly after the part was made. If you changed anything in the design since, or closed and reopened it, nothing is taken back and the command says so.
+- The part is gone while the dialog is open. If you cancel, Redo in SolidCraft brings it back.
 
 ## Works well with
 
